@@ -44,10 +44,10 @@ function LoginForm() {
       className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950"
     >
       <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-        관리자 로그인
+        로그인
       </h1>
       <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        Supabase에 등록한 이메일·비밀번호로 로그인하세요.
+        이메일·비밀번호로 로그인하세요.
       </p>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="email" className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -94,6 +94,12 @@ function LoginForm() {
       >
         {pending ? "로그인 중…" : "로그인"}
       </button>
+      <Link
+        href="/signup"
+        className="text-center text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+      >
+        회원가입 →
+      </Link>
       <Link
         href="/"
         className="text-center text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"

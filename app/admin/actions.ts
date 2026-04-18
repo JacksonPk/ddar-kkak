@@ -24,7 +24,16 @@ export async function createPost(
     return { error: "로그인이 필요합니다." };
   }
 
-  const { error } = await supabase.from("posts").insert({ title, content });
+  // RLS requires email-verified user and author_id = auth.uid()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const verified = Boolean((user as any).email_confirmed_at || (user as any).confirmed_at);
+  if (!verified) {
+    return { error: "이메일 인증 후 글을 작성할 수 있습니다." };
+  }
+
+  const { error } = await supabase
+    .from("posts")
+    .insert({ title, content, author_id: user.id });
   if (error) {
     return { error: error.message };
   }

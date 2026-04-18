@@ -15,10 +15,22 @@ export function SiteHeader() {
             글 목록
           </Link>
           <Link
+            href="/write"
+            className="hover:text-zinc-900 dark:hover:text-zinc-50"
+          >
+            글 작성
+          </Link>
+          <Link
+            href="/signup"
+            className="hover:text-zinc-900 dark:hover:text-zinc-50"
+          >
+            회원가입
+          </Link>
+          <Link
             href="/admin/login"
             className="hover:text-zinc-900 dark:hover:text-zinc-50"
           >
-            관리자
+            로그인
           </Link>
         </nav>
       </div>
